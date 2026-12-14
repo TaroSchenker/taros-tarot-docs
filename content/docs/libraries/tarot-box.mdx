@@ -1,0 +1,70 @@
+---
+title: OpenSCAD Library (TarotBox.scad)
+description: Parametric 3D-printable OpenSCAD library for tarot deck boxes, daily card stands, 3-card spread trays, and Arcana suit dividers.
+---
+
+`TarotBox.scad` is an MIT-licensed parametric **OpenSCAD** library for 3D-printing custom tarot deck storage boxes, angled daily card stands, multi-card spread display rails, and tabbed Major/Minor Arcana dividers.
+
+- **Repository:** [github.com/TaroSchenker/openscad-tarot-box](https://github.com/TaroSchenker/openscad-tarot-box)
+- **Tarot card meanings & daily draws:** [tarostarot.com](https://tarostarot.com)
+
+## Standard deck presets
+
+Every module accepts either a named preset via `preset="..."` or explicit millimeter dimensions (`card_w`, `card_h`, `deck_t`):
+
+| Preset | Card Width | Card Height | Deck Stack | Typical Deck |
+| --- | --- | --- | --- | --- |
+| `"rws"` | `70 mm` | `120 mm` | `30 mm` | Standard Rider-Waite-Smith (78 cards) |
+| `"rws_sleeved"` | `74 mm` | `124 mm` | `42 mm` | Standard 78-card deck in protective sleeves |
+| `"marseille"` | `66 mm` | `122 mm` | `30 mm` | Tarot de Marseille & narrow European decks |
+| `"mini"` | `44 mm` | `76 mm` | `26 mm` | Pocket / travel mini Rider-Waite-Smith |
+| `"oracle"` | `89 mm` | `127 mm` | `34 mm` | Wide-format oracle & affirmation decks |
+
+## Quickstart
+
+```c
+use <TarotBox.scad>;
+
+// 1. Sliding-lid box sized for a standard Rider-Waite-Smith deck
+tarot_deck_box(preset="rws", wall=2.4, clearance=1.2, lid_style="sliding");
+
+// 2. Angled daily card stand placed beside the box
+translate([95, 0, 0])
+  tarot_daily_stand(preset="rws", tilt_deg=18);
+
+// 3. Three-card Past / Present / Future reading rail
+translate([0, -55, 0])
+  tarot_spread_tray(preset="rws", cards=3, tilt_deg=15);
+
+// 4. Tabbed Major/Minor Arcana suit divider
+translate([190, 0, 0])
+  tarot_card_divider(preset="rws", tab_position=0, tab_count=5);
+```
+
+## Module reference
+
+### `tarot_deck_box(preset, wall, clearance, lid_style, thumb_notch, part)`
+
+- `preset`: `"rws"`, `"rws_sleeved"`, `"marseille"`, `"mini"`, or `"oracle"` (default `"rws"`).
+- `wall`: Wall thickness in mm (default `2.4`).
+- `clearance`: Internal fit clearance on width and height in mm (default `1.2`).
+- `lid_style`: `"sliding"` (45° dovetail rail with thumb scoop) or `"magnetic"` (four recessed 6×2 mm neodymium magnet pockets).
+- `part`: `"both"` (print-bed layout side by side), `"body"`, or `"lid"`.
+
+### `tarot_daily_stand(preset, tilt_deg, slot_w, base_depth)`
+
+Generates a weighted, beveled display stand for displaying a single daily card upright on a desk or altar.
+
+### `tarot_spread_tray(preset, cards, gap, tilt_deg)`
+
+Generates a unified multi-card display rail (`cards=3` for Past/Present/Future or `cards=5` for cross/clarifier spreads) with individual recessed card seats.
+
+### `tarot_card_divider(preset, thickness, tab_height, tab_position, tab_count)`
+
+Generates crisp tabbed separator cards for splitting a 78-card deck into Major Arcana, Wands, Cups, Swords, and Pentacles (`tab_position = 0..4`).
+
+## Recommended print settings
+
+- **Nozzle / layer height:** 0.4 mm nozzle, 0.20 mm layers (0.16 mm for tight sliding dovetails).
+- **Perimeters & infill:** 3 walls, 15% gyroid infill, **no supports required** when printed flat using `part="both"`.
+- **Filament:** PLA, matte PLA, or PETG.

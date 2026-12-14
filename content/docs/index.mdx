@@ -1,0 +1,38 @@
+---
+title: Introduction
+description: Overview of the Taro's Tarot public REST API, MCP server, open 78-card dataset, widgets, and open-source SDKs.
+---
+
+Welcome to the official developer documentation for [Taro's Tarot](https://tarostarot.com). Everything documented here is free to use without an account or API key.
+
+## Base URLs
+
+| Surface | Endpoint | Auth |
+| --- | --- | --- |
+| Public REST API | `https://tarostarot.com/api/v1` | None |
+| Streamable HTTP MCP Server | `https://tarostarot.com/api/mcp` | None |
+| Embeddable Daily Widget | `https://tarostarot.com/embed/daily-tarot` | None |
+| Open 78-Card Dataset | [DOI 10.5281/zenodo.25203238](https://zenodo.org/records/25203238) | CC-BY 4.0 |
+| Developer Portal | [tarostarot.com/developers](https://tarostarot.com/developers) | Public |
+
+## Quickstart
+
+Fetch today's deterministic UTC tarot draw in one request:
+
+```bash
+curl -s "https://tarostarot.com/api/v1/daily-card"
+```
+
+Or look up any of the 78 Rider-Waite-Smith cards by slug:
+
+```bash
+curl -s "https://tarostarot.com/api/v1/cards/the-fool"
+```
+
+## Choose an integration path
+
+- **Web & automation workflows:** Call the [Daily Card API](/docs/api/daily-card) or [Card Lookup API](/docs/api/card-lookup) directly from any language or no-code platform.
+- **AI assistants & agents:** Connect via the [Streamable HTTP MCP server](/docs/mcp) with read-only tool annotations.
+- **No-code sites & blogs:** Drop in the [Embeddable Widget](/docs/embed) iframe or install one of the [CMS & Editor Plugins](/docs/libraries/plugins).
+- **Offline apps & creative coding:** Install the zero-dependency [Python](/docs/libraries/python), [Ruby](/docs/libraries/ruby), [Django](/docs/libraries/django), or [JavaScript & Processing](/docs/libraries/javascript) libraries, or download the [CC-BY 4.0 Open Dataset](/docs/dataset).
+- **3D printing & makers:** Generate parametric tarot deck boxes, stands, and spread rails with [TarotBox.scad](/docs/libraries/tarot-box).

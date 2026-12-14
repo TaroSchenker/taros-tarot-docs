@@ -1,0 +1,35 @@
+---
+title: Python SDK & Haystack
+description: Zero-dependency Python library, CLI, conda-forge package, and Haystack AI pipeline components for Rider-Waite-Smith tarot.
+---
+
+## `taros-tarot` (Python Library & CLI)
+
+Zero-dependency MIT Python package bundling all 78 Rider-Waite-Smith cards, deterministic UTC daily draws, spread drawing, normalized lookup, and CLI commands.
+
+- **Repository:** [github.com/TaroSchenker/taros-tarot](https://github.com/TaroSchenker/taros-tarot)
+- **Packaging:** PyPI (`taros-tarot`), conda-forge (`taros-tarot`), Launchpad (`launchpad.net/taros-tarot`)
+
+```python
+from taros_tarot import draw_daily_card, draw_spread, lookup_card
+
+daily = draw_daily_card("2026-12-14")
+print(daily.name, daily.orientation, daily.url)
+
+spread = draw_spread(3, allow_reversed=True)
+fool = lookup_card("The Fool")
+```
+
+CLI usage:
+
+```bash
+taros-tarot daily --date 2026-12-14
+taros-tarot draw --count 3
+taros-tarot lookup "queen of wands"
+```
+
+## `taros-tarot-haystack` (Haystack Integration)
+
+Drop-in Haystack 2.x components (`TarotDailyCardFetcher` and `TarotCardLookup`) that emit typed `Document` objects for RAG pipelines and conversational agents.
+
+- **Repository:** [github.com/TaroSchenker/taros-tarot-haystack](https://github.com/TaroSchenker/taros-tarot-haystack)

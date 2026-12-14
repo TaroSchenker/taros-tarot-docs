@@ -1,0 +1,27 @@
+@import 'tailwindcss';
+@import 'fumadocs-ui/css/neutral.css';
+@import 'fumadocs-ui/css/preset.css';
+
+:root {
+  --color-fd-primary: hsl(39 46% 42%);
+  --color-fd-primary-foreground: hsl(0 0% 100%);
+}
+
+.dark {
+  --color-fd-background: hsl(232 34% 8%);
+  --color-fd-card: hsl(232 30% 11%);
+  --color-fd-secondary: hsl(232 26% 15%);
+  --color-fd-muted: hsl(232 24% 15%);
+  --color-fd-border: hsl(232 22% 20%);
+  --color-fd-primary: hsl(40 52% 62%);
+  --color-fd-primary-foreground: hsl(232 34% 8%);
+}
+
+html {
+  scrollbar-gutter: stable;
+}
+
+html > body[data-scroll-locked] {
+  margin-right: 0px !important;
+  --removed-body-scroll-bar-size: 0px !important;
+}

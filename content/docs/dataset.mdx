@@ -1,0 +1,33 @@
+---
+title: Open 78-Card Dataset
+description: CC-BY 4.0 Rider-Waite-Smith 78-card tarot dataset archived on Zenodo with CSV, JSON, and Draft 2020-12 JSON Schema.
+---
+
+The complete **Rider-Waite-Smith 78-Card Tarot Reference Dataset (v1.0.0)** is published under **CC-BY 4.0** with a permanent DOI on Zenodo:
+
+- **DOI:** [10.5281/zenodo.25203238](https://zenodo.org/records/25203238)
+- **License:** Creative Commons Attribution 4.0 International (CC-BY 4.0)
+- **Source & canonical card guides:** [tarostarot.com](https://tarostarot.com)
+
+## Included files
+
+| File | Description |
+| --- | --- |
+| `rider-waite-smith-78-cards-v1.csv` | Flat UTF-8 CSV table with all 78 cards for spreadsheets, R, pandas, and SQL. |
+| `rider-waite-smith-78-cards-v1.json` | Structured JSON array with nested keyword lists and canonical URLs. |
+| `schema.json` | JSON Schema Draft 2020-12 validator for the dataset fields. |
+| `README.md` | Field dictionary, licensing terms, and attribution guidance. |
+
+## Core fields
+
+Each of the 78 records includes:
+
+- `number` — deck index (`0`–`77`)
+- `slug` — canonical URL slug matching `/api/v1/cards/{slug}`
+- `name` — English Rider-Waite-Smith card title
+- `arcana` — `major` or `minor`
+- `suit` — `wands`, `cups`, `swords`, `pentacles`, or `null` for Major Arcana
+- `element` — classical elemental correspondence
+- `keywords_upright` / `keywords_reversed` — concise meaning tags
+- `meaning_upright` / `meaning_reversed` — full interpretive summaries
+- `url` — canonical guide URL on `https://tarostarot.com/tarot-cards/{slug}`

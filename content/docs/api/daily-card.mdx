@@ -1,0 +1,65 @@
+---
+title: Daily Card Endpoint
+description: Fetch a deterministic daily Rider-Waite-Smith tarot card or an on-demand random draw with upright and reversed meanings.
+---
+
+`GET https://tarostarot.com/api/v1/daily-card`
+
+Returns a single card from the 78-card Rider-Waite-Smith deck together with its orientation, upright and reversed meanings, keywords, card artwork URL, and canonical guide page on [tarostarot.com](https://tarostarot.com/daily).
+
+By default, the card and orientation are deterministic for the current UTC calendar date.
+
+## Query parameters
+
+| Parameter | Type | Default | Description |
+| --- | --- | --- | --- |
+| `date` | `string` | Current UTC date | Calendar date in `YYYY-MM-DD` format for a deterministic draw. |
+| `mode` | `string` | `daily` | Pass `mode=random` (without `date`) for a fresh random draw on every request. |
+| `allowReversed` | `boolean` | `true` | Pass `allowReversed=false` to restrict draws to upright orientation only. |
+
+## Example requests
+
+```bash
+# Today's UTC daily card
+curl -s "https://tarostarot.com/api/v1/daily-card"
+
+# Specific UTC date, upright only
+curl -s "https://tarostarot.com/api/v1/daily-card?date=2026-12-07&allowReversed=false"
+
+# On-demand random card
+curl -s "https://tarostarot.com/api/v1/daily-card?mode=random"
+```
+
+## Response schema
+
+```json
+{
+  "slug": "queen-of-wands",
+  "name": "Queen of Wands",
+  "arcana": "minor",
+  "keywords": {
+    "upright": [
+      "confident leadership",
+      "charismatic personality",
+      "inspiring others",
+      "personal magnetism"
+    ],
+    "reversed": [
+      "lack of confidence",
+      "jealousy",
+      "manipulative charm",
+      "domineering behavior"
+    ]
+  },
+  "upright": "Confident leadership, charismatic personality, and the ability to inspire and attract others.",
+  "reversed": "Lack of confidence, jealousy, or using charm manipulatively.",
+  "image": "https://cdn.tarostarot.com/cards/Wands13.webp",
+  "url": "https://tarostarot.com/tarot-cards/queen-of-wands",
+  "position": "Daily card",
+  "orientation": "upright",
+  "meaning": "Confident leadership, charismatic personality, and the ability to inspire and attract others.",
+  "date": "2026-12-07"
+}
+```
+
+For `mode=random`, the `date` field is `null`.

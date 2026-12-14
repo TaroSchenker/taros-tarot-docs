@@ -1,0 +1,58 @@
+---
+title: MCP Server
+description: Connect Claude, Cursor, VS Code, or any Model Context Protocol client to Taro's Tarot over Streamable HTTP.
+---
+
+Taro's Tarot exposes a public, stateless **Model Context Protocol (MCP)** server over Streamable HTTP:
+
+```text
+https://tarostarot.com/api/mcp
+```
+
+All tools are strictly read-only (`readOnlyHint: true`, `destructiveHint: false`, `openWorldHint: false`) and require no API key or OAuth login.
+
+## Available tools
+
+### `draw_tarot_card`
+
+Draw a single card or a Past / Present / Future three-card spread.
+
+| Argument | Type | Required | Description |
+| --- | --- | --- | --- |
+| `spread` | `"single" \| "three_card"` | No | Spread format to draw. |
+| `allow_reversed` | `boolean` | No | Include reversed orientations (default `true`). |
+
+### `lookup_tarot_card`
+
+Look up a card by full English name or slug, returning keywords and both upright and reversed meanings.
+
+| Argument | Type | Required | Description |
+| --- | --- | --- | --- |
+| `card` | `string` | Yes | Card name (e.g. `"The Star"`) or slug (e.g. `"the-star"`). |
+
+### `list_tarot_spreads`
+
+List available spread names, card positions, and canonical interactive reading links on [tarostarot.com/reading](https://tarostarot.com/reading). Takes no arguments.
+
+## Client configuration
+
+Add the remote MCP server to Claude Desktop, Cursor, or VS Code MCP settings:
+
+```json
+{
+  "mcpServers": {
+    "taros-tarot": {
+      "url": "https://tarostarot.com/api/mcp"
+    }
+  }
+}
+```
+
+## Verify with curl
+
+```bash
+curl -s -X POST "https://tarostarot.com/api/mcp" \
+  -H "Content-Type: application/json" \
+  -H "Accept: application/json, text/event-stream" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}'
+```

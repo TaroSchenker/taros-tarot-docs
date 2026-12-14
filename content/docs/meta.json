@@ -1,0 +1,13 @@
+{
+  "title": "Documentation",
+  "pages": [
+    "index",
+    "---APIs & Protocols---",
+    "api",
+    "mcp",
+    "embed",
+    "dataset",
+    "---SDKs & Libraries---",
+    "libraries"
+  ]
+}

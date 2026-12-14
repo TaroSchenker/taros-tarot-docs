@@ -1,0 +1,39 @@
+---
+title: Embeddable Daily Widget
+description: Embed an interactive daily or three-card Rider-Waite-Smith tarot draw into any HTML page with a single iframe.
+---
+
+Drop the hosted widget into any site, blog, Notion embed, or static page without writing JavaScript:
+
+```html
+<iframe
+  src="https://tarostarot.com/embed/daily-tarot"
+  title="Daily tarot draw"
+  width="100%"
+  height="620"
+  loading="lazy"
+  style="border: 0; border-radius: 12px;"
+></iframe>
+```
+
+## Customization parameters
+
+| Parameter | Values | Default | Description |
+| --- | --- | --- | --- |
+| `theme` | `dark` \| `light` | `dark` | Surface palette. |
+| `mode` | `single` \| `three` | `single` | Single daily draw or Past / Present / Future spread. |
+| `reversed` | `true` \| `false` | `true` | Allow reversed card orientations. |
+| `accent` | 3- or 6-digit hex (no `#`) | `b49468` | Accent color for borders and actions (e.g. `c9a55c`). |
+
+## Three-card light theme example
+
+```html
+<iframe
+  src="https://tarostarot.com/embed/daily-tarot?theme=light&mode=three&reversed=true&accent=8b6f47"
+  title="Three-card tarot reading"
+  width="100%"
+  height="680"
+  loading="lazy"
+  style="border: 0; border-radius: 12px;"
+></iframe>
+```

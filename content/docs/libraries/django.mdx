@@ -1,0 +1,45 @@
+---
+title: Django App (django-taros-tarot)
+description: Reusable Django app providing tarot template tags, views, JSON endpoints, and deterministic daily Rider-Waite-Smith draws.
+---
+
+`django-taros-tarot` is a reusable MIT Django application that adds Rider-Waite-Smith daily tarot draws, multi-card spreads, template tags, and JSON endpoints to any Django project with zero third-party runtime dependencies beyond Django itself.
+
+- **Repository:** [github.com/TaroSchenker/django-taros-tarot](https://github.com/TaroSchenker/django-taros-tarot)
+- **PyPI:** `pip install django-taros-tarot`
+
+## Installation
+
+Add `taros_tarot_django` to `INSTALLED_APPS`:
+
+```python
+INSTALLED_APPS = [
+    # ...
+    "taros_tarot_django",
+]
+```
+
+Mount the optional URLconf in `urls.py`:
+
+```python
+from django.urls import include, path
+
+urlpatterns = [
+    path("tarot/", include("taros_tarot_django.urls")),
+]
+```
+
+## Template tags
+
+```jinja
+{% load taros_tarot %}
+
+{% daily_tarot_card %}
+{% tarot_spread 3 %}
+```
+
+## Built-in endpoints
+
+- `GET /tarot/daily/` — HTML daily card partial/page (add `?format=json` for JSON).
+- `GET /tarot/spread/?count=3` — 3-card or 5-card spread view (`?format=json` supported).
+- `GET /tarot/cards/<slug>/` — Single card lookup view (`404` on unknown slugs).

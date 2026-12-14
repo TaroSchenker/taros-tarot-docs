@@ -1,0 +1,26 @@
+---
+title: Rate Limits & Status Codes
+description: Production rate limits, response headers, CORS behavior, and HTTP error payloads for the Taro's Tarot API.
+---
+
+Both `/api/v1/daily-card` and `/api/v1/cards/{slug}` support CORS preflight requests and return `Cache-Control: private, no-store` so callers receive accurate rate-limit headers.
+
+## Rate limits
+
+- **Quota:** `30` requests per IP address per minute shared across both REST endpoints.
+- **Headers returned on every response:**
+  - `X-RateLimit-Limit` — maximum requests per window (`30`).
+  - `X-RateLimit-Remaining` — requests left in the current window.
+  - `X-RateLimit-Reset` — Unix timestamp (seconds) when the window resets.
+
+When automating daily pulls, cache the daily card per UTC date (`YYYY-MM-DD`) on your side or use one of the offline-capable [SDKs](/docs/libraries/python) that bundle the full 78-card deck locally.
+
+## HTTP status codes
+
+| Status | Error payload | Meaning |
+| --- | --- | --- |
+| `200` | JSON card object | Request succeeded. |
+| `400` | `invalid_date` or `invalid_parameters` | Malformed `date`, `mode`, or boolean query string. |
+| `404` | `{"error":"card_not_found"}` | Unknown card slug. |
+| `429` | `rate_limited` | Exceeded 30 req/min/IP. Honor the `Retry-After` header (seconds). |
+| `503` | `temporarily_unavailable` | Transient upstream error; retry with exponential backoff. |

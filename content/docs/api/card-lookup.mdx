@@ -1,0 +1,41 @@
+---
+title: Card Lookup Endpoint
+description: Retrieve full metadata, keywords, meanings, and artwork for any of the 78 Rider-Waite-Smith tarot cards by slug.
+---
+
+`GET https://tarostarot.com/api/v1/cards/{slug}`
+
+Look up any Major or Minor Arcana card using its lowercase hyphenated slug.
+
+## Slug format
+
+- **Major Arcana (22 cards):** `the-fool`, `the-magician`, `the-high-priestess`, `the-empress`, `the-emperor`, `the-hierophant`, `the-lovers`, `the-chariot`, `strength`, `the-hermit`, `wheel-of-fortune`, `justice`, `the-hanged-man`, `death`, `temperance`, `the-devil`, `the-tower`, `the-star`, `the-moon`, `the-sun`, `judgement`, `the-world`.
+- **Minor Arcana (56 cards):** `{rank}-of-{suit}` where rank is `ace`, `two` through `ten`, `page`, `knight`, `queen`, `king`, and suit is `wands`, `cups`, `swords`, `pentacles` (for example `ace-of-cups`, `three-of-swords`, `king-of-pentacles`).
+
+Download the complete 78-slug manifest from the [CC-BY 4.0 Open Dataset](/docs/dataset).
+
+## Example request
+
+```bash
+curl -s "https://tarostarot.com/api/v1/cards/the-fool"
+```
+
+## Example response
+
+```json
+{
+  "slug": "the-fool",
+  "name": "The Fool",
+  "arcana": "major",
+  "keywords": {
+    "upright": ["beginnings", "innocence", "leap of faith", "trust"],
+    "reversed": ["recklessness", "naivety", "fear", "poor judgment"]
+  },
+  "upright": "New beginnings, unlimited potential, and a leap of faith into the unknown.",
+  "reversed": "Recklessness, poor judgment, or fear of taking necessary risks.",
+  "image": "https://cdn.tarostarot.com/cards/00-TheFool.webp",
+  "url": "https://tarostarot.com/tarot-cards/the-fool"
+}
+```
+
+Unknown slugs return HTTP `404` with `{"error":"card_not_found"}`.

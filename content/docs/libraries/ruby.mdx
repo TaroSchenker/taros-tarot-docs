@@ -1,0 +1,37 @@
+---
+title: Ruby Gem (taros_tarot)
+description: Zero-dependency Ruby gem and CLI for deterministic daily Rider-Waite-Smith tarot draws, spread generation, and live API lookups.
+---
+
+`taros_tarot` is a zero-dependency MIT Ruby gem with the full 78-card Rider-Waite-Smith deck bundled locally, plus an optional `Net::HTTP` client for `https://tarostarot.com/api/v1`.
+
+- **Repository:** [github.com/TaroSchenker/ruby-taros-tarot](https://github.com/TaroSchenker/ruby-taros-tarot)
+- **RubyGems:** `gem install taros_tarot`
+
+## Usage
+
+```ruby
+require "taros_tarot"
+
+# Deterministic UTC daily draw (offline, zero network calls)
+card = TarosTarot.daily_card(date: "2026-12-14")
+puts "#{card.name} (#{card.orientation}): #{card.meaning}"
+puts card.url
+
+# Draw a unique 3-card spread
+spread = TarosTarot.draw_spread(count: 3, allow_reversed: true)
+
+# Lookup by name, slug, or card index
+star = TarosTarot.lookup("The Star")
+
+# Optional live REST API client
+live = TarosTarot::Client.new.daily_card(allow_reversed: false)
+```
+
+## CLI
+
+```bash
+taros-tarot daily
+taros-tarot draw 3
+taros-tarot card "queen-of-wands"
+```
