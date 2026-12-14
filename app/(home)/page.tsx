@@ -100,7 +100,7 @@ export default function HomePage() {
               <span>No API key required</span>
             </div>
             <pre className="overflow-x-auto p-4 text-xs sm:text-sm font-mono leading-relaxed text-fd-foreground">
-{`curl -s https://tarostarot.com/api/v1/daily-card | jq '{name, orientation, url}'
+{`curl -s https://tarostarot.com/api/v1/daily-card
 # {
 #   "name": "Queen of Wands",
 #   "orientation": "upright",
