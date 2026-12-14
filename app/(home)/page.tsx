@@ -57,7 +57,7 @@ export default function HomePage() {
               'radial-gradient(60% 50% at 50% 0%, rgba(201, 165, 92, 0.22), transparent 70%)',
           }}
         />
-        <div className="relative mx-auto max-w-5xl px-6 py-20 sm:py-24 text-center">
+        <div className="relative mx-auto max-w-5xl px-6 py-14 sm:py-16 text-center">
           <div className="inline-flex items-center gap-2 rounded-full border border-fd-border bg-fd-card px-3.5 py-1 text-xs font-medium text-fd-muted-foreground mb-6">
             <span className="h-1.5 w-1.5 rounded-full bg-amber-400" />
             <span>Public API v1 · MCP Streamable HTTP · CC-BY 4.0 Dataset</span>
@@ -73,7 +73,7 @@ export default function HomePage() {
             SDKs across Python, Ruby, Django, JavaScript, and OpenSCAD.
           </p>
 
-          <div className="flex flex-wrap items-center justify-center gap-3 mb-12">
+          <div className="flex flex-wrap items-center justify-center gap-3 mb-8">
             <Link
               href="/docs"
               className="inline-flex items-center justify-center rounded-lg bg-fd-primary px-5 py-2.5 text-sm font-semibold text-fd-primary-foreground shadow-sm transition hover:opacity-90"
@@ -100,11 +100,10 @@ export default function HomePage() {
               <span>No API key required</span>
             </div>
             <pre className="overflow-x-auto p-4 text-xs sm:text-sm font-mono leading-relaxed text-fd-foreground">
-{`curl -s https://tarostarot.com/api/v1/daily-card | jq '{name, orientation, meaning, url}'
+{`curl -s https://tarostarot.com/api/v1/daily-card | jq '{name, orientation, url}'
 # {
 #   "name": "Queen of Wands",
 #   "orientation": "upright",
-#   "meaning": "Confident leadership, charismatic personality...",
 #   "url": "https://tarostarot.com/tarot-cards/queen-of-wands"
 # }`}
             </pre>
